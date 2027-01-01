@@ -1,0 +1,155 @@
+{
+  "autoscaleConfiguration": {
+    "maxCapacity": 2,
+    "minCapacity": 1
+  },
+  "backendAddressPools": [
+    {
+      "backendAddresses": [],
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/backendAddressPools/appGatewayBackendPool",
+      "name": "appGatewayBackendPool",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "type": "Microsoft.Network/applicationGateways/backendAddressPools"
+    }
+  ],
+  "backendHttpSettingsCollection": [
+    {
+      "connectionDraining": {
+        "drainTimeoutInSec": 1,
+        "enabled": false
+      },
+      "cookieBasedAffinity": "Disabled",
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/backendHttpSettingsCollection/appGatewayBackendHttpSettings",
+      "name": "appGatewayBackendHttpSettings",
+      "pickHostNameFromBackendAddress": false,
+      "port": 80,
+      "protocol": "Http",
+      "provisioningState": "Succeeded",
+      "requestTimeout": 30,
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "type": "Microsoft.Network/applicationGateways/backendHttpSettingsCollection"
+    }
+  ],
+  "backendSettingsCollection": [],
+  "defaultPredefinedSslPolicy": "AppGwSslPolicy20220101",
+  "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+  "firewallPolicy": {
+    "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/waf-taskflow-dev",
+    "resourceGroup": "rg-taskflow-k8s-dev"
+  },
+  "frontendIPConfigurations": [
+    {
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/frontendIPConfigurations/appGatewayFrontendIP",
+      "name": "appGatewayFrontendIP",
+      "privateIPAllocationMethod": "Dynamic",
+      "provisioningState": "Succeeded",
+      "publicIPAddress": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/publicIPAddresses/pip-taskflow-appgw-dev",
+        "resourceGroup": "rg-taskflow-k8s-dev"
+      },
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "type": "Microsoft.Network/applicationGateways/frontendIPConfigurations"
+    }
+  ],
+  "frontendPorts": [
+    {
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/frontendPorts/appGatewayFrontendPort",
+      "name": "appGatewayFrontendPort",
+      "port": 80,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "type": "Microsoft.Network/applicationGateways/frontendPorts"
+    }
+  ],
+  "gatewayIPConfigurations": [
+    {
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/gatewayIPConfigurations/appGatewayFrontendIP",
+      "name": "appGatewayFrontendIP",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "subnet": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/MC_rg-taskflow-k8s-dev_aks-taskflow-dev_australiasoutheast/providers/Microsoft.Network/virtualNetworks/aks-vnet-31924374/subnets/taskflow-appgw-subnet",
+        "resourceGroup": "MC_rg-taskflow-k8s-dev_aks-taskflow-dev_australiasoutheast"
+      },
+      "type": "Microsoft.Network/applicationGateways/gatewayIPConfigurations"
+    }
+  ],
+  "httpListeners": [
+    {
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "frontendIPConfiguration": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/frontendIPConfigurations/appGatewayFrontendIP",
+        "resourceGroup": "rg-taskflow-k8s-dev"
+      },
+      "frontendPort": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/frontendPorts/appGatewayFrontendPort",
+        "resourceGroup": "rg-taskflow-k8s-dev"
+      },
+      "hostNames": [],
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/httpListeners/appGatewayHttpListener",
+      "name": "appGatewayHttpListener",
+      "protocol": "Http",
+      "provisioningState": "Succeeded",
+      "requireServerNameIndication": false,
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "type": "Microsoft.Network/applicationGateways/httpListeners"
+    }
+  ],
+  "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev",
+  "listeners": [],
+  "loadDistributionPolicies": [],
+  "location": "australiasoutheast",
+  "name": "agw-taskflow-dev",
+  "operationalState": "Running",
+  "privateEndpointConnections": [],
+  "privateLinkConfigurations": [],
+  "probes": [],
+  "provisioningState": "Succeeded",
+  "redirectConfigurations": [],
+  "requestRoutingRules": [
+    {
+      "backendAddressPool": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/backendAddressPools/appGatewayBackendPool",
+        "resourceGroup": "rg-taskflow-k8s-dev"
+      },
+      "backendHttpSettings": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/backendHttpSettingsCollection/appGatewayBackendHttpSettings",
+        "resourceGroup": "rg-taskflow-k8s-dev"
+      },
+      "etag": "W/\"84f8468f-aa05-4dbe-b3f2-476c3bd870e9\"",
+      "httpListener": {
+        "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/httpListeners/appGatewayHttpListener",
+        "resourceGroup": "rg-taskflow-k8s-dev"
+      },
+      "id": "/subscriptions/2848b0d1-a487-4669-b6ef-3dac9cf8117b/resourceGroups/rg-taskflow-k8s-dev/providers/Microsoft.Network/applicationGateways/agw-taskflow-dev/requestRoutingRules/rule1",
+      "name": "rule1",
+      "priority": 100,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-taskflow-k8s-dev",
+      "ruleType": "Basic",
+      "type": "Microsoft.Network/applicationGateways/requestRoutingRules"
+    }
+  ],
+  "resourceGroup": "rg-taskflow-k8s-dev",
+  "resourceGuid": "7e0894ce-9d9c-40e9-924e-1eb68758bcf7",
+  "rewriteRuleSets": [],
+  "routingRules": [],
+  "sku": {
+    "family": "Generation_1",
+    "name": "WAF_v2",
+    "tier": "WAF_v2"
+  },
+  "sslCertificates": [],
+  "sslProfiles": [],
+  "tags": {},
+  "trustedClientCertificates": [],
+  "trustedRootCertificates": [],
+  "type": "Microsoft.Network/applicationGateways",
+  "urlPathMaps": []
+}

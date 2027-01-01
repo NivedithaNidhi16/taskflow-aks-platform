@@ -1,0 +1,154 @@
+
+name: TaskFlow AKS CI-CD
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: taskflow-production-deployment
+  cancel-in-progress: false
+
+env:
+  ACR_NAME: acrtaskflowdev16
+  ACR_LOGIN_SERVER: acrtaskflowdev16.azurecr.io
+  AKS_RESOURCE_GROUP: rg-taskflow-k8s-dev
+  AKS_CLUSTER_NAME: aks-taskflow-dev
+  NAMESPACE: taskflow
+
+jobs:
+
+  build-and-deploy:
+
+    name: Build, Push and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # 1. Checkout source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Authenticate to Azure using GitHub OIDC
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # 3. Login to Azure Container Registry
+      - name: Login to ACR
+        run: |
+          az acr login --name "$ACR_NAME"
+
+      # 4. Generate immutable image tag
+      - name: Set image tag
+        run: |
+          echo "IMAGE_TAG=${GITHUB_SHA}" >> "$GITHUB_ENV"
+
+      # 5. Build and push frontend image
+      - name: Build and push frontend
+        run: |
+          docker build \
+            -f application/frontend/Dockerfile \
+            -t "$ACR_LOGIN_SERVER/taskflow-frontend:$IMAGE_TAG" \
+            application/frontend
+
+          docker push \
+            "$ACR_LOGIN_SERVER/taskflow-frontend:$IMAGE_TAG"
+
+      # 6. Build and push backend image
+      - name: Build and push backend
+        run: |
+          docker build \
+            -f application/backend/Dockerfile \
+            -t "$ACR_LOGIN_SERVER/taskflow-backend:$IMAGE_TAG" \
+            application/backend
+
+          docker push \
+            "$ACR_LOGIN_SERVER/taskflow-backend:$IMAGE_TAG"
+
+      # 7. Connect to existing AKS cluster
+      - name: Set AKS context
+        uses: azure/aks-set-context@v4
+        with:
+          resource-group: ${{ env.AKS_RESOURCE_GROUP }}
+          cluster-name: ${{ env.AKS_CLUSTER_NAME }}
+          admin: 'false'
+
+      # 8. Apply frontend Kubernetes resources
+      - name: Apply frontend manifests
+        run: |
+          kubectl apply -f kubernetes/frontend/ \
+            -n "$NAMESPACE"
+
+      # 9. Apply backend Kubernetes resources
+      - name: Apply backend manifests
+        run: |
+          kubectl apply -f kubernetes/backend/ \
+            -n "$NAMESPACE"
+
+      # 10. Apply ingress configuration
+      - name: Apply ingress
+        run: |
+          kubectl apply -f kubernetes/ingress/ \
+            -n "$NAMESPACE"
+
+      # 11. Update frontend Deployment image
+      - name: Update frontend image
+        run: |
+          kubectl set image deployment/task-frontend \
+            frontend="$ACR_LOGIN_SERVER/taskflow-frontend:$IMAGE_TAG" \
+            -n "$NAMESPACE"
+
+      # 12. Update backend Deployment image
+      - name: Update backend image
+        run: |
+          kubectl set image deployment/task-backend \
+            backend="$ACR_LOGIN_SERVER/taskflow-backend:$IMAGE_TAG" \
+            -n "$NAMESPACE"
+
+      # 13. Verify frontend rollout
+      - name: Verify frontend rollout
+        run: |
+          kubectl rollout status deployment/task-frontend \
+            -n "$NAMESPACE" \
+            --timeout=180s
+
+      # 14. Verify backend rollout
+      - name: Verify backend rollout
+        run: |
+          kubectl rollout status deployment/task-backend \
+            -n "$NAMESPACE" \
+            --timeout=180s
+
+      # 15. Display deployed resources
+      - name: Deployment summary
+        run: |
+          echo "Deployment completed successfully."
+
+          kubectl get deployments -n "$NAMESPACE"
+          kubectl get pods -n "$NAMESPACE"
+          kubectl get services -n "$NAMESPACE"
+
+          echo "Frontend image:"
+          kubectl get deployment task-frontend \
+            -n "$NAMESPACE" \
+            -o jsonpath='{.spec.template.spec.containers[?(@.name=="frontend")].image}'
+
+          echo ""
+
+          echo "Backend image:"
+          kubectl get deployment task-backend \
+            -n "$NAMESPACE" \
+            -o jsonpath='{.spec.template.spec.containers[?(@.name=="backend")].image}'
+
+          echo ""
